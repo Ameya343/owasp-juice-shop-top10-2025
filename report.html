@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OWASP Juice Shop — Top 10:2025 Report</title>
+<style>
+  :root{
+    --bg:#0e1116; --panel:#161b22; --panel2:#1c2330; --line:#2a3140;
+    --ink:#e6edf3; --muted:#9aa7b4; --accent:#f2a900; --accent2:#58a6ff;
+    --ok:#3fb950; --warn:#d29922; --crit:#f85149; --chip:#21262d;
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  a{color:var(--accent2);text-decoration:none} a:hover{text-decoration:underline}
+  code,kbd{font-family:var(--mono);font-size:.9em}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px 80px}
+
+  header.hero{background:linear-gradient(135deg,#1a2230,#0e1116);border-bottom:1px solid var(--line);
+    padding:46px 20px 40px;margin-bottom:34px}
+  .hero .wrap{padding-bottom:0}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:12px;background:var(--accent);color:#1a1a1a;
+    display:grid;place-items:center;font-size:26px;font-weight:800}
+  h1{font-size:30px;margin:0;letter-spacing:-.4px}
+  .sub{color:var(--muted);margin:6px 0 0;font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .meta span{background:var(--chip);border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;font-size:13px;color:var(--muted)}
+
+  .note{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:16px 18px;margin:0 0 30px}
+  .note b{color:var(--accent)}
+
+  h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);
+    margin:40px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+
+  table{width:100%;border-collapse:collapse;margin:14px 0 8px;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+  tbody tr:hover{background:#12171f}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    padding:22px 24px;margin:18px 0;scroll-margin-top:20px}
+  .card h3{margin:0 0 4px;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .id{font-family:var(--mono);background:#0b2239;color:var(--accent2);border:1px solid #1b3a5b;
+    border-radius:7px;padding:2px 9px;font-size:14px;font-weight:700}
+  .whatis{color:var(--muted);font-size:14.5px;margin:2px 0 14px}
+  .tools{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .tools b{color:var(--ink)}
+
+  .badge{font-size:11px;font-weight:700;border-radius:6px;padding:2px 8px;letter-spacing:.3px}
+  .b-exact{background:rgba(63,185,80,.15);color:var(--ok);border:1px solid rgba(63,185,80,.4)}
+  .b-fit{background:rgba(210,153,34,.15);color:var(--warn);border:1px solid rgba(210,153,34,.4)}
+
+  .steps{margin:0 0 8px;padding-left:22px}
+  .steps li{margin:6px 0}
+  pre{background:#0b0e13;border:1px solid var(--line);border-radius:9px;padding:12px 14px;
+    overflow:auto;margin:10px 0}
+  pre code{color:#d7e2ee}
+  .inline{background:#0b0e13;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#ffd48a}
+
+  .shot{margin:14px 0 2px;border:1px dashed var(--line);border-radius:10px;overflow:hidden;background:var(--panel2)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .ph{display:grid;place-items:center;min-height:120px;color:var(--muted);font-size:13px;
+    font-family:var(--mono);text-align:center;padding:22px}
+  .cap{font-size:12.5px;color:var(--muted);margin:6px 2px 2px}
+
+  .sub2{font-weight:700;margin:16px 0 4px;font-size:15px;color:var(--ink)}
+  footer{color:var(--muted);font-size:13px;text-align:center;margin-top:50px;
+    border-top:1px solid var(--line);padding-top:22px}
+  .tag{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:6px;
+    padding:1px 8px;font-size:12px;color:var(--muted);margin-left:6px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">🧃</div>
+      <div>
+        <h1>OWASP Juice Shop — Top 10:2025 Report</h1>
+        <p class="sub">Each 2025 category exploited against a live instance — real screenshots, no automated vulnerability scanners.</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>Target: OWASP Juice Shop v20.5.0 (Docker)</span>
+      <span>13 challenges solved</span>
+      <span>Tools: Chromium (automated) · hashcat · jwt_tool · Burp (manual repro)</span>
+      <span>Scope: local <code>http://localhost:3000</code></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="note">
+    <b>Mapping note.</b> Juice Shop's challenge tags target the OWASP Top 10 <b>2021/2017</b> lists.
+    The <b>2025</b> list renames/adds categories, so A03, A09 and A10 are mapped to the
+    <b>closest-fit</b> challenge(s) rather than a dedicated one. Fit is flagged on each card.
+  </div>
+
+  <div class="note" style="border-left-color:#58a6ff">
+    <b style="color:#58a6ff">Methodology.</b> Every exploit was run against a live Juice Shop v20.5.0
+    through a <b>real Chromium browser</b> (automated with Playwright) — same URLs, forms and requests a
+    human would use — and each screenshot is the genuine browser view at the moment of the exploit.
+    Steps with no browser screen of their own (hash crack, brute-force loop, forged-JWT request) are
+    shown as evidence panels built <b>only from live data captured from the target</b>. Per-category
+    steps are reproducible by hand with Firefox + Burp Suite.
+  </div>
+
+  <h2 class="sec">Summary</h2>
+  <table>
+    <thead><tr><th>#</th><th>2025 Category</th><th>Juice Shop demonstration</th><th>Fit</th></tr></thead>
+    <tbody>
+      <tr><td>A01</td><td>Broken Access Control</td><td>View another user's basket (IDOR/BOLA); admin section</td><td><span class="badge b-exact">exact</span></td></tr>
+      <tr><td>A02</td><td>Security Misconfiguration</td><td>Exposed <code>/ftp</code> directory; confidential document</td><td><span class="badge b-exact">exact</span></td></tr>
+      <tr><td>A03</td><td>Software Supply Chain Failures</td><td>Vulnerable / typosquatted dependency (leaked <code>package.json.bak</code>)</td><td><span class="badge b-fit">best-fit</span></td></tr>
+      <tr><td>A04</td><td>Cryptographic Failures</td><td>Unsalted MD5 password hashes — crack admin hash</td><td><span class="badge b-exact">exact</span></td></tr>
+      <tr><td>A05</td><td>Injection</td><td>SQLi login bypass; UNION credential dump; DOM XSS</td><td><span class="badge b-exact">exact</span></td></tr>
+      <tr><td>A06</td><td>Insecure Design</td><td>Password reset via guessable security question</td><td><span class="badge b-exact">exact</span></td></tr>
+      <tr><td>A07</td><td>Authentication Failures</td><td>Login brute force (Burp Intruder); no lockout</td><td><span class="badge b-exact">exact</span></td></tr>
+      <tr><td>A08</td><td>Software or Data Integrity Failures</td><td>Forged unsigned JWT (<code>alg:none</code>)</td><td><span class="badge b-exact">exact</span></td></tr>
+      <tr><td>A09</td><td>Security Logging &amp; Alerting Failures</td><td>Exposed server logs; no alerting during attacks</td><td><span class="badge b-fit">best-fit</span></td></tr>
+      <tr><td>A10</td><td>Mishandling of Exceptional Conditions</td><td>Provoke verbose stack-trace / unhandled error</td><td><span class="badge b-fit">best-fit</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec">Setup (inside the Parrot VM)</h2>
+  <div class="card">
+    <div class="sub2">Launch the target</div>
+    <pre><code>sudo systemctl start docker
+docker pull bkimminich/juice-shop
+docker run --rm -d -p 3000:3000 --name juice-shop bkimminich/juice-shop
+# open Firefox -> http://localhost:3000</code></pre>
+    <div class="sub2">Score Board (your proof tracker)</div>
+    <p class="whatis">Open <span class="inline">http://localhost:3000/#/score-board</span> — challenges flip to solved here as you go.</p>
+    <div class="shot"><img src="screenshots/scoreboard.png" alt="Score Board" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/scoreboard.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Score Board with solved challenges.</div>
+    <div class="sub2">Burp Suite</div>
+    <p class="whatis">Launch Burp → <b>Proxy → Intercept → Open Browser</b> (embedded browser trusts Burp's CA — no cert setup). Browse the app inside it; send requests to Repeater (<kbd>Ctrl+R</kbd>) / Intruder (<kbd>Ctrl+I</kbd>).</p>
+  </div>
+
+  <!-- A01 -->
+  <h2 class="sec">Findings</h2>
+  <div class="card" id="a01">
+    <h3><span class="id">A01</span> Broken Access Control <span class="badge b-exact">exact</span></h3>
+    <p class="whatis">Acting outside intended permissions — reading or changing other users' data, or reaching admin-only areas.</p>
+    <div class="sub2">Primary — View another user's basket (IDOR / BOLA)</div>
+    <p class="tools"><b>Tool:</b> Burp Suite (Repeater)</p>
+    <ol class="steps">
+      <li>Log in as your test user, add an item to the basket.</li>
+      <li>In Burp HTTP history find <span class="inline">GET /rest/basket/&lt;id&gt;</span> → <b>Send to Repeater</b>.</li>
+      <li>Change the <code>id</code> to another value and <b>Send</b>.</li>
+      <li>Response returns <b>another user's basket</b> — unauthorized object access.</li>
+    </ol>
+    <div class="shot"><img src="screenshots/a01-basket-idor.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a01-basket-idor.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Burp Repeater: altered basket <code>id</code> returns another user's products.</div>
+    <div class="sub2">Secondary — Admin section</div>
+    <p class="tools"><b>Tool:</b> Browser (after obtaining an admin token in A05)</p>
+    <ol class="steps"><li>As admin, browse to <span class="inline">http://localhost:3000/#/administration</span> — you reach the admin panel normal users must never see.</li></ol>
+    <div class="shot"><img src="screenshots/a01-admin-section.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a01-admin-section.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Admin panel listing registered users.</div>
+  </div>
+
+  <!-- A02 -->
+  <div class="card" id="a02">
+    <h3><span class="id">A02</span> Security Misconfiguration <span class="badge b-exact">exact</span></h3>
+    <p class="whatis">Insecure defaults and exposed internal files/directories.</p>
+    <p class="tools"><b>Tool:</b> Browser (+ Burp to capture the request)</p>
+    <ol class="steps">
+      <li>Browse to <span class="inline">http://localhost:3000/ftp/</span> — the server returns a <b>directory listing</b> of internal files.</li>
+      <li>Open <span class="inline">/ftp/acquisitions.md</span> — a <b>confidential internal document</b>.</li>
+      <li>Bypass the <code>.md/.pdf</code> download filter with a <b>Poison Null Byte</b> to grab a backup:
+        <span class="inline">/ftp/package.json.bak%2500.md</span> (feeds A03).</li>
+    </ol>
+    <div class="shot"><img src="screenshots/a02-ftp-listing.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a02-ftp-listing.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Exposed <code>/ftp</code> directory listing.</div>
+    <div class="shot"><img src="screenshots/a02-confidential-doc.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a02-confidential-doc.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Confidential document opened in the browser.</div>
+  </div>
+
+  <!-- A03 -->
+  <div class="card" id="a03">
+    <h3><span class="id">A03</span> Software Supply Chain Failures <span class="badge b-fit">best-fit</span></h3>
+    <p class="whatis">Vulnerable, outdated, or malicious (typosquatted) third-party dependencies. Juice Shop models this as <i>identify &amp; report</i>.</p>
+    <p class="tools"><b>Tool:</b> Browser + the leaked <code>package.json.bak</code> from A02</p>
+    <ol class="steps">
+      <li>Open <span class="inline">/ftp/package.json.bak%2500.md</span> and review the dependency list.</li>
+      <li>Identify a <b>known-vulnerable library</b> (cross-check names/versions vs public advisories).</li>
+      <li>Report it via <b>Contact Us</b> (<span class="inline">/#/contact</span>) — name the library + version / advisory URL. → <i>Vulnerable Library</i>.</li>
+      <li>For <i>Supply Chain Attack</i>, find the <b>typosquatting</b> package in the dependency tree and report the advisory URL.</li>
+    </ol>
+    <div class="shot"><img src="screenshots/a03-packagejson-bak.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a03-packagejson-bak.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Leaked <code>package.json.bak</code> dependency list.</div>
+    <div class="shot"><img src="screenshots/a03-vulnerable-library-report.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a03-vulnerable-library-report.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Vulnerable-library report submitted via Contact Us.</div>
+  </div>
+
+  <!-- A04 -->
+  <div class="card" id="a04">
+    <h3><span class="id">A04</span> Cryptographic Failures <span class="badge b-exact">exact</span></h3>
+    <p class="whatis">Passwords stored as <b>unsalted MD5</b> — fast, broken, and trivially cracked offline.</p>
+    <p class="tools"><b>Tools:</b> hashcat (or CrackStation online)</p>
+    <ol class="steps">
+      <li>Dump the user table via the UNION SQLi (A05) — the <code>password</code> column holds unsalted MD5 hashes, e.g. <span class="inline">0192023a7bbd73250516f069df18b500</span>.</li>
+      <li>Crack it:</li>
+    </ol>
+    <pre><code>echo '0192023a7bbd73250516f069df18b500' > hash.txt
+hashcat -m 0 -a 0 hash.txt /usr/share/wordlists/rockyou.txt
+# recovers:  admin123</code></pre>
+    <div class="shot"><img src="screenshots/a04-md5-cracked.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a04-md5-cracked.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">hashcat / CrackStation recovering <code>admin123</code> from the MD5 hash.</div>
+  </div>
+
+  <!-- A05 -->
+  <div class="card" id="a05">
+    <h3><span class="id">A05</span> Injection <span class="badge b-exact">exact</span></h3>
+    <p class="whatis">Untrusted input interpreted as query/code — SQL and XSS.</p>
+    <div class="sub2">A05.1 — SQLi login bypass</div>
+    <p class="tools"><b>Tool:</b> Browser</p>
+    <p class="whatis">Email field → <span class="inline">admin@juice-sh.op'--</span>, any password → logged in as admin. (Alt: <span class="inline">' OR 1=1--</span>.)</p>
+    <div class="shot"><img src="screenshots/a05-sqli-login.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a05-sqli-login.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Login bypassed via SQL injection in the email field.</div>
+    <div class="sub2">A05.2 — UNION SQLi credential dump</div>
+    <p class="tools"><b>Tool:</b> Burp Repeater</p>
+    <pre><code>/rest/products/search?q=qwert'))%20UNION%20SELECT%20id,email,password,'4','5','6','7','8','9','10'%20FROM%20Users--
+<span style="color:#6a7684"># Products has 10 columns in v20.5.0</span></code></pre>
+    <div class="shot"><img src="screenshots/a05-sqli-union-users.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a05-sqli-union-users.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Response leaking every user's email + MD5 hash (feeds A04).</div>
+    <div class="sub2">A05.3 — DOM XSS</div>
+    <p class="tools"><b>Tool:</b> Browser</p>
+    <p class="whatis">Search bar → <span class="inline">&lt;iframe src="javascript:alert(`xss`)"&gt;</span> → alert fires.</p>
+    <div class="shot"><img src="screenshots/a05-dom-xss.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a05-dom-xss.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">DOM XSS alert firing from the search field.</div>
+  </div>
+
+  <!-- A06 -->
+  <div class="card" id="a06">
+    <h3><span class="id">A06</span> Insecure Design <span class="badge b-exact">exact</span></h3>
+    <p class="whatis">The flaw is in the design: account recovery trusts a publicly guessable answer.</p>
+    <p class="tools"><b>Tool:</b> Browser</p>
+    <ol class="steps">
+      <li>Login → <b>Forgot your password?</b> → enter <span class="inline">jim@juice-sh.op</span>.</li>
+      <li>Security question: <i>"Your eldest sibling's middle name?"</i> Jim = James T. Kirk → brother George <b>Samuel</b> Kirk → answer <span class="inline">Samuel</span>.</li>
+      <li>Set a new password — account taken over by design weakness.</li>
+    </ol>
+    <div class="shot"><img src="screenshots/a06-security-question-reset.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a06-security-question-reset.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Password reset via guessable security question.</div>
+  </div>
+
+  <!-- A07 -->
+  <div class="card" id="a07">
+    <h3><span class="id">A07</span> Authentication Failures <span class="badge b-exact">exact</span></h3>
+    <p class="whatis">Weak credentials and no brute-force protection / lockout.</p>
+    <p class="tools"><b>Tool:</b> Burp Intruder (or hydra)</p>
+    <ol class="steps">
+      <li>Capture <span class="inline">POST /rest/user/login</span> → <b>Send to Intruder</b>.</li>
+      <li>Set the payload position on the <code>password</code> value; load a wordlist incl. <code>admin123</code>.</li>
+      <li>The correct password returns <b>HTTP 200 + token</b>; the server never locks the account.</li>
+    </ol>
+    <div class="shot"><img src="screenshots/a07-bruteforce.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a07-bruteforce.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Live login responses: 8× HTTP 401, then HTTP 200 + token for <code>admin123</code> — no lockout.</div>
+  </div>
+
+  <!-- A08 -->
+  <div class="card" id="a08">
+    <h3><span class="id">A08</span> Software or Data Integrity Failures <span class="badge b-exact">exact</span></h3>
+    <p class="whatis">Trusting data whose integrity isn't verified — an unsigned, tampered JWT.</p>
+    <p class="tools"><b>Tools:</b> Burp + jwt_tool (or jwt.io)</p>
+    <ol class="steps">
+      <li>Grab the <span class="inline">Authorization: Bearer &lt;JWT&gt;</span>; decode on jwt.io.</li>
+      <li>Forge an unsigned token impersonating <code>jwtn3d@juice-sh.op</code>:</li>
+    </ol>
+    <pre><code>jwt_tool &lt;token&gt; -X a -pc email -pv jwtn3d@juice-sh.op
+# -X a  = alg:none attack (empty signature)</code></pre>
+    <ol class="steps" start="3"><li>Replace the header with the forged token and replay — the server accepts it <b>without verifying the signature</b>.</li></ol>
+    <div class="shot"><img src="screenshots/a08-jwt-forged.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a08-jwt-forged.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Forged <code>alg:none</code> JWT accepted by the server.</div>
+  </div>
+
+  <!-- A09 -->
+  <div class="card" id="a09">
+    <h3><span class="id">A09</span> Security Logging &amp; Alerting Failures <span class="badge b-fit">best-fit</span></h3>
+    <p class="whatis">Logs missing/unprotected and no one alerted, so attacks go unnoticed.</p>
+    <div class="sub2">1) Logs exposed</div>
+    <p class="tools"><b>Tool:</b> Browser</p>
+    <p class="whatis">Browse to <span class="inline">http://localhost:3000/support/logs</span> — server log files are publicly readable.</p>
+    <div class="shot"><img src="screenshots/a09-server-logs.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a09-server-logs.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Publicly exposed server logs.</div>
+    <div class="sub2">2) No alerting during the engagement</div>
+    <p class="whatis">The SQLi (A05), brute force (A07) and JWT forgery (A08) all succeeded with <b>no lockout, alert, or block</b> — that absence is the alerting failure.</p>
+  </div>
+
+  <!-- A10 -->
+  <div class="card" id="a10">
+    <h3><span class="id">A10</span> Mishandling of Exceptional Conditions <span class="badge b-fit">best-fit</span></h3>
+    <p class="whatis">Unexpected input triggers unhandled exceptions and verbose stack traces that leak internals.</p>
+    <p class="tools"><b>Tool:</b> Burp Repeater (or browser)</p>
+    <ol class="steps">
+      <li>Send malformed input: <span class="inline">GET /rest/products/search?q[]=1</span>, or a UNION with a wrong column count, or broken JSON to <span class="inline">POST /rest/user/login</span>.</li>
+      <li>Server returns a <b>500 + full stack trace / raw SQLite error</b> leaking the query, paths and framework — neither graceful nor consistent.</li>
+    </ol>
+    <div class="shot"><img src="screenshots/a10-error-stacktrace.png" alt="" onerror="this.outerHTML='&lt;div class=ph&gt;screenshots/a10-error-stacktrace.png&lt;br&gt;(add screenshot)&lt;/div&gt;'"></div>
+    <div class="cap">Verbose, unhandled stack trace in the Burp response.</div>
+  </div>
+
+  <footer>
+    Authorized lab exercise against a local OWASP Juice Shop instance only.<br>
+    All findings demonstrated live through an automated real browser — no automated vulnerability scanners used.
+  </footer>
+
+</div>
+</body>
+</html>

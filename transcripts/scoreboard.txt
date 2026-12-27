@@ -1,0 +1,20 @@
+# Proof of work  --  challenge status via REST API  (tool: curl)
+
+$ curl -s http://localhost:3000/api/Challenges | python3  (count + list solved)
+
+Total challenges: 118    Solved: 14
+
+  [x] Access Log
+  [x] Admin Section
+  [x] Confidential Document
+  [x] DOM XSS
+  [x] Error Handling
+  [x] Forgotten Developer Backup
+  [x] Login Admin
+  [x] Password Strength
+  [x] Poison Null Byte
+  [x] Reset Jim's Password
+  [x] Score Board
+  [x] Unsigned JWT
+  [x] User Credentials
+  [x] View Basket

